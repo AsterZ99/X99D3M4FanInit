@@ -1,0 +1,14 @@
+[Unit]
+Description=X99D3M4 SYS_FAN PWM initializer (NCT5532D Bank0:04 bit0 -> PWM / pwm1_mode=1)
+Documentation=file:/usr/share/doc/x99d3m4-fan-init/README.md
+After=systemd-modules-load.service
+Wants=systemd-modules-load.service
+Before=fancontrol.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/local/sbin/x99d3m4-fan-init.sh
+
+[Install]
+WantedBy=multi-user.target
