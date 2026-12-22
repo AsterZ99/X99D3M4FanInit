@@ -1,0 +1,15 @@
+[Unit]
+Description=X99D3M4 SYS_FAN temperature curve (open-loop, no tach)
+Documentation=file:/usr/share/doc/x99d3m4-fan-init/README.md
+After=x99d3m4-fan-init.service
+Wants=x99d3m4-fan-init.service
+
+[Service]
+Type=simple
+ExecStart=/usr/local/sbin/x99-sysfan-curve.sh
+Restart=always
+RestartSec=5
+Nice=5
+
+[Install]
+WantedBy=multi-user.target

@@ -10,6 +10,12 @@
 
 本工具只替代 SpeedFan 完成这一步，不接管温控曲线，也不常驻后台。
 
+## Linux 支持
+
+同一块板子（Keno X99D3M4 v1.11 / NCT5532D）在 Linux 下的等价做法：内核 `nct6775` 驱动接管 Super I/O 后，`SYSFANOUT` 类型就是 `/sys/class/hwmon/hwmonX/pwm1_mode`（`1`=PWM、`0`=DC），对应 `Bank0:04 bit0`。把 `pwm1_mode` 写为 `1` 即完成本工具在 Windows 上做的同一件事（清除 bit0）。
+
+见 [`linux/`](linux/README.md)：提供开机 systemd 服务、安装/卸载脚本，以及可选的 `SYS_FAN` 温度曲线（开环，无测速）。
+
 ## 解决思路
 
 NCT5532D 使用 `Bank 0 / Index 0x04 / bit 0` 选择 SYSFANOUT 类型：
